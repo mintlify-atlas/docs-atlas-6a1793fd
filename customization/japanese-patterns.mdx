@@ -3,7 +3,7 @@ title: "Japanese Patterns"
 description: "Apply traditional Japanese background textures to any section using the built-in pattern utility classes."
 ---
 
-JPN Web Design ships four CSS utility classes that overlay subtle, repeating Japanese pattern images onto any `position: relative` container. The patterns are defined in `src/app/globals.css` and are ready to use without any additional configuration.
+JPN Web Design ships five CSS utility classes that overlay subtle, repeating Japanese pattern images onto any `position: relative` container. The patterns are defined in `app/globals.css` and are ready to use without any additional configuration.
 
 <Note>
   Pattern elements are absolutely positioned overlays. The parent container must have `position: relative` (or a Tailwind `relative` class) and should have `overflow: hidden` to prevent the pattern from bleeding outside its bounds.
@@ -41,12 +41,36 @@ To apply a pattern, add an empty `<div>` as the **first child** of your section:
 
 ## Available patterns
 
+### `.pattern-bg` — Asanoha (麻の葉)
+
+**Asanoha** (麻の葉, *asanoha*) means "hemp leaf." The pattern is a geometric star-shaped figure formed by overlapping hexagons, resembling the leaf of a hemp plant. It is one of the most common patterns in Japanese design and is traditionally associated with health, growth, and good luck.
+
+```css
+/* app/globals.css */
+.pattern-bg {
+  background-image: url("/images/patterns/patron-asanoha.avif");
+  background-size: 200px;
+  background-repeat: repeat;
+  opacity: 0.03;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+```
+
+This pattern is used in the **Hero** section (`components/Hero.tsx`).
+
+---
+
 ### `.pattern-bg-waves` — Seigaiha (青海波)
 
 **Seigaiha** (青海波, *seigaiha*) means "blue ocean wave." The pattern consists of overlapping circular scales arranged in rows, evoking the movement of waves on the sea. It is one of the oldest Japanese patterns, associated with protection and good fortune.
 
 ```css
-/* src/app/globals.css */
+/* app/globals.css */
 .pattern-bg-waves {
   background-image: url("/images/patterns/patron-ondas-seigaiha.avif");
   background-size: 150px;
@@ -61,7 +85,7 @@ To apply a pattern, add an empty `<div>` as the **first child** of your section:
 }
 ```
 
-This pattern is used in the **Skills** section (`src/components/Skills.tsx`):
+This pattern is used in the **Skills** section (`components/Skills.tsx`):
 
 ```tsx
 <section id="skills" className="relative py-32 ...">
@@ -77,7 +101,7 @@ This pattern is used in the **Skills** section (`src/components/Skills.tsx`):
 **Uroko** (鱗, *uroko*) means "fish scale" or "reptile scale." The pattern is made of small, tessellating triangles that form a scale-like texture. In Japanese tradition it symbolizes protection from evil and is often found on samurai armor and kimonos.
 
 ```css
-/* src/app/globals.css */
+/* app/globals.css */
 .pattern-bg-uroko {
   background-image: url("/images/patterns/patron-uroko.avif");
   background-size: 100px;
@@ -92,7 +116,7 @@ This pattern is used in the **Skills** section (`src/components/Skills.tsx`):
 }
 ```
 
-This pattern is used in the **Works/Projects** section (`src/components/Works.tsx`):
+This pattern is used in the **Works/Projects** section (`components/Works.tsx`):
 
 ```tsx
 <section id="projects" className="relative py-32 ...">
@@ -108,9 +132,31 @@ This pattern is used in the **Works/Projects** section (`src/components/Works.ts
 **Kumo** (雲, *kumo*) means "cloud." The pattern reproduces the stylized, rounded clouds seen in traditional Japanese paintings and textile prints. Clouds in Japanese aesthetics are associated with change, impermanence, and the passage of time — a visual echo of the *mono no aware* philosophy.
 
 ```css
-/* src/app/globals.css */
+/* app/globals.css */
 .pattern-bg-kumo {
   background-image: url("/images/patterns/kumo.avif");
+  background-size: 250px;
+  background-repeat: repeat;
+  opacity: 0.06;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+```
+
+---
+
+### `.pattern-bg-hishi` — Hishi (菱)
+
+**Hishi** (菱, *hishi*) means "water chestnut" and refers to the diamond or rhombus shape. The pattern is a tessellation of diamond shapes that has been used in Japanese textile design for centuries, associated with strength and longevity.
+
+```css
+/* app/globals.css */
+.pattern-bg-hishi {
+  background-image: url("/images/patterns/hishi.avif");
   background-size: 250px;
   background-repeat: repeat;
   opacity: 0.06;
@@ -129,9 +175,11 @@ This pattern is used in the **Works/Projects** section (`src/components/Works.ts
 
 | Class | Japanese name | Meaning | Tile size | Opacity |
 |-------|---------------|---------|-----------|--------|
+| `.pattern-bg` | 麻の葉 Asanoha | Hemp leaf / hexagonal star | `200px` | `0.03` |
 | `.pattern-bg-waves` | 青海波 Seigaiha | Overlapping wave scales | `150px` | `0.04` |
 | `.pattern-bg-uroko` | 鱗 Uroko | Fish / triangle scales | `100px` | `0.05` |
 | `.pattern-bg-kumo` | 雲 Kumo | Stylized clouds | `250px` | `0.06` |
+| `.pattern-bg-hishi` | 菱 Hishi | Diamond / rhombus shapes | `250px` | `0.06` |
 
 ---
 

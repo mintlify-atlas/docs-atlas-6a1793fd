@@ -3,20 +3,20 @@ title: "Personal Info"
 description: "A complete guide to updating your name, experience, projects, skills, and social links in JPN Web Design."
 ---
 
-All personal content lives in the `src/data/` directory. Each file exports typed arrays that feed directly into the portfolio's components — no configuration files, no CMS. Update the TypeScript source and your changes are reflected immediately.
+All personal content lives in the `data/` directory. Each file exports typed arrays that feed directly into the portfolio's components — no configuration files, no CMS. Update the TypeScript source and your changes are reflected immediately.
 
 <Steps>
   <Step title="Update your experience and education">
-    Edit `src/data/experience.ts` to reflect your own education and work history.
+    Edit `data/experience.ts` to reflect your own education and work history.
   </Step>
   <Step title="Add your projects">
-    Edit `src/data/projects.ts` with your own work, images, and links.
+    Edit `data/projects.ts` with your own work, images, and links.
   </Step>
   <Step title="Customise skill categories">
-    Edit `src/data/skills.ts` to match your actual technology stack.
+    Edit `data/skills.ts` to match your actual technology stack.
   </Step>
   <Step title="Update social links">
-    Edit `src/data/socials.ts` with your own profile URLs.
+    Edit `data/socials.ts` with your own profile URLs.
   </Step>
 </Steps>
 
@@ -29,7 +29,7 @@ The file exports two separate arrays: `educations` and `experiences`. Both use t
 ### TimelineItem interface
 
 ```typescript
-// src/types/index.ts
+// types/index.ts
 export interface TimelineItem {
   title: string;       // Role, degree, or certification name
   sub_title: string;   // Company, institution, or location
@@ -52,7 +52,7 @@ export interface TimelineItem {
 ### Example entries
 
 ```typescript
-// src/data/experience.ts
+// data/experience.ts
 import type { TimelineItem } from "@/types";
 
 export const educations: TimelineItem[] = [
@@ -109,7 +109,7 @@ Projects are displayed in the **Works** section as a responsive card grid. Each 
 ### Project interface
 
 ```typescript
-// src/types/index.ts
+// types/index.ts
 export interface Project {
   title: string;           // Project display name
   japanese: string;        // Japanese subtitle shown in serif font
@@ -136,7 +136,7 @@ export interface Project {
 ### Example entries
 
 ```typescript
-// src/data/projects.ts
+// data/projects.ts
 import diversiaImage from "@/public/images/projects/diversia.avif";
 import recursosWebImage from "@/public/images/projects/recursos.avif";
 import type { Project } from "@/types";
@@ -198,7 +198,7 @@ Skills are displayed in the **Habilidades** section as a six-card grid. Each car
 ### Skill interface
 
 ```typescript
-// src/types/index.ts
+// types/index.ts
 import type { LucideIcon } from "lucide-react";
 
 export interface Skill {
@@ -221,7 +221,7 @@ export interface Skill {
 ### Example entry
 
 ```typescript
-// src/data/skills.ts
+// data/skills.ts
 import {
   CodeXml,
   Database,
@@ -298,7 +298,7 @@ Social links appear in the contact section and hero area. Each entry links out t
 ### SocialLink interface
 
 ```typescript
-// src/types/index.ts
+// types/index.ts
 import type { StaticImageData } from "next/image";
 
 export interface SocialLink {
@@ -311,7 +311,7 @@ export interface SocialLink {
 ### Example
 
 ```typescript
-// src/data/socials.ts
+// data/socials.ts
 import githubImage from "@/public/images/socials/github-icon.avif";
 import instagramImage from "@/public/images/socials/instagram-icon.avif";
 import linkedinImage from "@/public/images/socials/linkedin-icon.avif";

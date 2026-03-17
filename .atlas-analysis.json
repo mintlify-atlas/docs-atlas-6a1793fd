@@ -1,0 +1,63 @@
+{
+  "projectType": "frontend",
+  "projectName": "JPN Web Design",
+  "projectDescription": "A Japanese-aesthetic personal portfolio built with Next.js 16, TypeScript, and Tailwind CSS, featuring an AI-powered chatbot assistant using Groq's Llama model.",
+  "theme": "willow",
+  "primaryColor": "#925855",
+  "lightColor": "#383531",
+  "darkColor": "#d8d6cc",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Project Structure",
+            "pages": ["structure/overview", "structure/components", "structure/data-layer"]
+          },
+          {
+            "group": "Customization",
+            "pages": ["customization/personal-info", "customization/theming", "customization/japanese-patterns"]
+          },
+          {
+            "group": "AI Chatbot",
+            "pages": ["ai-chatbot/overview", "ai-chatbot/configuration", "ai-chatbot/portfolio-context"]
+          },
+          {
+            "group": "Deployment",
+            "pages": ["deployment/vercel", "deployment/environment-variables"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Japanese wabi-sabi aesthetic with traditional patterns (seigaiha waves, uroko scales, kumo clouds)",
+    "AI-powered chatbot using Groq API (Llama 3.1 8B) with real-time streaming responses",
+    "Responsive mobile-first design with Next.js 16 App Router and React Server Components",
+    "Portfolio sections: Hero, Works, Skills, Experience with Japanese bilingual labels",
+    "Dark/light theme toggle with next-themes",
+    "SEO-optimized with meta tags, Open Graph, and semantic HTML",
+    "Data-driven architecture with separate TypeScript data files for easy content updates"
+  ],
+  "publicApiSurface": [
+    "POST /api/chat — AI chatbot endpoint accepting messages array, streams Llama 3.1 text responses",
+    "data/experience.ts — educations[] and experiences[] arrays of TimelineItem",
+    "data/projects.ts — projects[] array of Project with title, description, tags, github, demo",
+    "data/skills.ts — skills[] array of Skill with icon, title, japanese label, techs",
+    "data/socials.ts — social links array for footer/navigation",
+    "data/portfolio-context.ts — generatePortfolioContext() function for AI system prompt",
+    "types/index.ts — TypeScript interfaces: TimelineItem, Project, Skill, SocialLink",
+    "components/AIDrawer — AIDrawer({ initialOpen?: boolean }) floating chat widget",
+    "components/Hero — Hero section with profile image and introduction",
+    "components/Works — Works/projects showcase grid",
+    "components/Skills — Skills grid with Japanese labels",
+    "components/Experience — Experience and education timeline",
+    "components/Navigation — Main navigation with theme toggle",
+    "components/TimelineSection — Reusable timeline component"
+  ]
+}

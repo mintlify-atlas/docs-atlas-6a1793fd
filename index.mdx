@@ -1,97 +1,79 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "JPN Web Design"
+description: "A Japanese-aesthetic personal portfolio built with Next.js 16, TypeScript, and Tailwind CSS — featuring an AI-powered chatbot assistant."
 ---
 
-## Setting up
-
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Clone the repo, configure your environment, and have a running portfolio in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Project Structure" icon="folder-tree" href="/structure/overview">
+    Understand how components, data files, and API routes are organized.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Customization" icon="palette" href="/customization/personal-info">
+    Update your personal info, skills, projects, and theme to make it yours.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="AI Chatbot" icon="robot" href="/ai-chatbot/overview">
+    Configure the Groq-powered assistant that answers questions about your portfolio.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What is JPN Web Design?
 
-Everything you need to create world-class documentation.
+JPN Web Design is a full-featured personal portfolio template with a distinct Japanese wabi-sabi aesthetic. Built on Next.js 16 with the App Router, it combines traditional Japanese visual patterns with a modern development stack.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={3}>
+  <Card title="Japanese Aesthetic" icon="torii-gate">
+    Traditional patterns — seigaiha waves, uroko scales, kumo clouds — rendered in CSS for authentic visual identity.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="AI Assistant" icon="sparkles">
+    An interactive chatbot powered by Groq's Llama 3.1 model streams answers about your skills, projects, and experience.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Data-Driven" icon="database">
+    All portfolio content lives in TypeScript data files — update one file and changes propagate throughout the entire site.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Tech stack
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router + React Compiler) |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS 4 |
+| AI | Groq SDK — Llama 3.1 8B Instant |
+| UI Components | Radix UI + shadcn/ui |
+| Icons | Lucide React |
+| Linting | Biome |
+| Fonts | Noto Sans JP + Noto Serif JP |
+
+## Portfolio sections
+
+The portfolio ships with five fully-built sections:
+
+- **Hero** — Profile image, name, title, and social links
+- **Works** — Project showcase grid with tags, GitHub links, and live demo URLs
+- **Skills** — Technology grid organized by category with Japanese labels
+- **Experience** — Timeline of professional experience and education
+- **AI Drawer** — Floating chat widget powered by Groq
+
+## Get started
+
+<Steps>
+  <Step title="Clone and install">
+    Clone the repository and install dependencies with pnpm.
+  </Step>
+  <Step title="Add your Groq API key">
+    Create a `.env.local` file with your `GROQ_API_KEY` to enable the AI chatbot.
+  </Step>
+  <Step title="Update your content">
+    Edit the files in `data/` to replace the placeholder content with your own information.
+  </Step>
+  <Step title="Deploy to Vercel">
+    Push to GitHub and import the repository in Vercel — it deploys automatically.
+  </Step>
+</Steps>
+
+<Card title="Start here: Quickstart guide" icon="play" href="/quickstart">
+  Follow the step-by-step guide to get your portfolio live in under 10 minutes.
 </Card>

@@ -1,0 +1,107 @@
+---
+title: "Introduction"
+description: "JPN Web Design is a Japanese-aesthetic personal portfolio template built with Next.js 16, TypeScript, and Tailwind CSS."
+---
+
+## What is JPN Web Design?
+
+JPN Web Design is a modern personal portfolio template inspired by traditional Japanese aesthetics — rooted in the *wabi-sabi* philosophy of simplicity, balance, and purpose. It is built on Next.js 16 with the App Router, TypeScript, and Tailwind CSS 4, and ships with an AI-powered chatbot assistant that can answer questions about your skills, projects, and experience.
+
+The template is designed to work as a single-page portfolio where visitors scroll through distinct sections — Hero, Works, Skills, Experience — with a persistent Contact form and AI Drawer available from the navigation at all times.
+
+<Note>
+  The AI chatbot requires a Groq API key. Groq offers a generous free tier that is sufficient for personal portfolios and development use.
+</Note>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Japanese Design" icon="palette">
+    Traditional Japanese visual elements including wabi-sabi patterns (seigaiha waves, uroko scales, kumo clouds) and Noto Sans JP / Noto Serif JP typography.
+  </Card>
+  <Card title="AI Assistant Chatbot" icon="robot">
+    Interactive drawer-based chatbot powered by the Groq API (Llama 3.3 70B Versatile) with real-time streaming responses and conversation history.
+  </Card>
+  <Card title="Responsive & Mobile-First" icon="mobile">
+    Fully responsive layout that works across all screen sizes, built with Tailwind CSS 4 and a mobile-first approach.
+  </Card>
+  <Card title="High Performance" icon="bolt">
+    Next.js 16 with App Router, React Server Components, and the React Compiler enabled for automatic render optimizations.
+  </Card>
+  <Card title="SEO Optimized" icon="magnifying-glass">
+    Meta tags, Open Graph metadata, semantic HTML structure, and a web app manifest included out of the box.
+  </Card>
+  <Card title="Optimized Images" icon="image">
+    Next.js Image component configured for AVIF format with remote pattern support for Unsplash images.
+  </Card>
+  <Card title="Dark / Light Theme" icon="moon">
+    System-aware theme switching via `next-themes`, defaulting to the user's OS preference.
+  </Card>
+  <Card title="Vercel Analytics" icon="chart-bar">
+    `@vercel/analytics` integrated in the root layout for zero-config traffic insights when deployed on Vercel.
+  </Card>
+</CardGroup>
+
+## Tech Stack
+
+| Layer | Technology | Version |
+|---|---|---|
+| Framework | [Next.js](https://nextjs.org/) | 16.1.6 |
+| Language | TypeScript | ^5 |
+| Styling | Tailwind CSS | ^4 |
+| UI Primitives | Radix UI | ^1.4.3 |
+| Component Variants | class-variance-authority | ^0.7.1 |
+| AI SDK | `@ai-sdk/groq` + `ai` | ^3 / ^6 |
+| AI Model | Groq — Llama 3.3 70B Versatile | — |
+| Icons | Lucide React | ^0.554.0 |
+| Fonts | Noto Sans JP, Noto Serif JP | Google Fonts |
+| Linting & Formatting | [Biome](https://biomejs.dev/) | 2.2.0 |
+| Analytics | @vercel/analytics | ^1.6.1 |
+| Validation | Zod | ^4.3.6 |
+| Package Manager | pnpm | — |
+
+<Note>
+  The React Compiler (`babel-plugin-react-compiler`) is enabled in `next.config.ts` via `reactCompiler: true`, providing automatic memoization without manual `useMemo` / `useCallback` calls.
+</Note>
+
+## Portfolio Sections
+
+The single-page portfolio is composed of the following sections, rendered in order from `app/page.tsx`:
+
+### Hero
+
+The opening section introduces the portfolio owner. It renders from `components/Hero.tsx` and displays the profile image (via `components/Shared/ProfileImage.tsx`), headline, and primary call-to-action links.
+
+### Works
+
+A project showcase grid rendered from `components/Works.tsx`. Project data is loaded from `data/projects.ts`, where each entry includes a title, Japanese subtitle, description, technology tags, GitHub link, and live demo URL.
+
+### Skills
+
+A grid of skill categories rendered from `components/Skills.tsx`. Skill data lives in `data/skills.ts` and is organized into six groups: Frontend, Backend, Database, Design, DevOps, and Tools — each with a Lucide icon and a list of specific technologies.
+
+### Experience
+
+A timeline of professional experience and education entries rendered from `components/Experience.tsx` using the reusable `components/TimelineSection.tsx`. Data is sourced from `data/experience.ts` and split into `experiences` and `educations` arrays, each item containing a title, subtitle, year range, description, and Japanese label.
+
+### Contact
+
+A contact form rendered in `components/Contact.tsx`, included globally in the root layout so it is accessible from any section via the navigation.
+
+### AI Chatbot Drawer
+
+An AI assistant rendered in `components/AIDrawerLazy.tsx` (lazy-loaded). The chatbot is contextualized by `data/portfolio-context.ts`, which dynamically assembles a system prompt from the portfolio's skills, experience, education, projects, and social links. The AI endpoint lives at `app/api/chat/route.ts`.
+
+## Prerequisites
+
+Before getting started, ensure you have the following:
+
+| Requirement | Minimum Version | Notes |
+|---|---|---|
+| Node.js | 18+ | Required by Next.js 16 |
+| pnpm | Latest | The project uses pnpm workspaces |
+| Groq API Key | — | Free tier available at [console.groq.com](https://console.groq.com) |
+
+<Warning>
+  The project uses pnpm as its package manager. Running `npm install` or `yarn` will not respect the lockfile and may produce mismatched dependency versions. Always use `pnpm install`.
+</Warning>

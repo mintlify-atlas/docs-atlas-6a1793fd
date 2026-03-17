@@ -1,0 +1,368 @@
+---
+title: "Personal Info"
+description: "A complete guide to updating your name, experience, projects, skills, and social links in JPN Web Design."
+---
+
+All personal content lives in the `src/data/` directory. Each file exports typed arrays that feed directly into the portfolio's components — no configuration files, no CMS. Update the TypeScript source and your changes are reflected immediately.
+
+<Steps>
+  <Step title="Update your experience and education">
+    Edit `src/data/experience.ts` to reflect your own education and work history.
+  </Step>
+  <Step title="Add your projects">
+    Edit `src/data/projects.ts` with your own work, images, and links.
+  </Step>
+  <Step title="Customise skill categories">
+    Edit `src/data/skills.ts` to match your actual technology stack.
+  </Step>
+  <Step title="Update social links">
+    Edit `src/data/socials.ts` with your own profile URLs.
+  </Step>
+</Steps>
+
+---
+
+## experience.ts
+
+The file exports two separate arrays: `educations` and `experiences`. Both use the same `TimelineItem` interface.
+
+### TimelineItem interface
+
+```typescript
+// src/types/index.ts
+export interface TimelineItem {
+  title: string;       // Role, degree, or certification name
+  sub_title: string;   // Company, institution, or location
+  years: string;       // Date range displayed on the timeline
+  details: string;     // Description of responsibilities or achievements
+  japanese?: string;   // Optional katakana/kanji label (displayed in serif font)
+}
+```
+
+### Field reference
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `title` | Yes | The job title or degree name |
+| `sub_title` | Yes | Employer or educational institution |
+| `years` | Yes | Any string — `"2024 - Present"`, `"2022"`, etc. |
+| `details` | Yes | A sentence or two describing the role |
+| `japanese` | No | Short Japanese label shown in serif font on the card |
+
+### Example entries
+
+```typescript
+// src/data/experience.ts
+import type { TimelineItem } from "@/types";
+
+export const educations: TimelineItem[] = [
+  {
+    title: "Desarrollo de Aplicaciones Web",
+    sub_title: "IES Hermenegildo Lanz, Granada",
+    years: "2022 - 2024",
+    details:
+      "Obtuve el título de Técnico Superior en Desarrollo de Aplicaciones Web, "
+      + "adquiriendo las bases necesarias y habilidades avanzadas para la programación y desarrollo web.",
+    japanese: "ウェブ開発",
+  },
+  {
+    title: "Sistemas Microinformáticos y Redes",
+    sub_title: "IES Padre Suárez, Granada",
+    years: "2020 - 2022",
+    details:
+      "Obtuve el título de Técnico en Sistemas Microinformáticos y Redes.",
+    japanese: "ネットワーク",
+  },
+];
+
+export const experiences: TimelineItem[] = [
+  {
+    title: "Desarrollador Web Freelance",
+    sub_title: "Freelance",
+    years: "2024 - Presente",
+    details:
+      "Desarrollo de sitios web personalizados para pequeñas y medianas empresas, "
+      + "enfocándome en diseño responsive, optimización SEO y experiencia de usuario.",
+    japanese: "フリーランス",
+  },
+  {
+    title: "Desarrollador Web en Prácticas",
+    sub_title: "ATI Soluciones",
+    years: "2024",
+    details:
+      "Contribuí en la ampliación y mejora del ERP de la empresa utilizando Laravel, JQUERY y Bootstrap.",
+    japanese: "インターン",
+  },
+];
+```
+
+<Note>
+  `educations[]` and `experiences[]` are rendered in separate timeline sections on the page. Keep them in separate arrays — do not merge them into one.
+</Note>
+
+---
+
+## projects.ts
+
+Projects are displayed in the **Works** section as a responsive card grid. Each card shows the image, Japanese label, description, tech tags, and links.
+
+### Project interface
+
+```typescript
+// src/types/index.ts
+export interface Project {
+  title: string;           // Project display name
+  japanese: string;        // Japanese subtitle shown in serif font
+  description: string;     // One- or two-sentence summary
+  image: StaticImageData;  // Imported with Next.js static import
+  tags: string[];          // Technology tags rendered as pills
+  github: string;          // GitHub URL — use "#" to hide the link
+  demo: string;            // Live demo URL
+}
+```
+
+### Field reference
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `title` | Yes | The project name |
+| `japanese` | Yes | Short Japanese description shown below the title |
+| `description` | Yes | Plain text summary |
+| `image` | Yes | Import your image as a static asset (`.avif`, `.webp`, `.png`) |
+| `tags` | Yes | Array of technology strings |
+| `github` | Yes | Full URL or `"#"` if the repo is private |
+| `demo` | Yes | Full URL to the live deployment |
+
+### Example entries
+
+```typescript
+// src/data/projects.ts
+import diversiaImage from "@/public/images/projects/diversia.avif";
+import recursosWebImage from "@/public/images/projects/recursos.avif";
+import type { Project } from "@/types";
+
+export const projects: Project[] = [
+  {
+    title: "Diversia Interiorismo",
+    japanese: "インテリアデザイン",
+    description: "Sitio web corporativo especializado en neuroarquitectura y diseño biofílico.",
+    image: diversiaImage,
+    tags: ["NextJS", "TailwindCSS", "Prisma", "Turso", "Cloudflare", "Vercel"],
+    github: "#",
+    demo: "https://diversiainteriorismo.com",
+  },
+  {
+    title: "Recursos Web",
+    japanese: "開発者リソース",
+    description: "Directorio curado de recursos y herramientas para desarrolladores web.",
+    image: recursosWebImage,
+    tags: ["Astro", "TailwindCSS"],
+    github: "https://github.com/RogerCiv/web-resources",
+    demo: "https://web-recursos.vercel.app",
+  },
+];
+```
+
+### Adding a project image
+
+<Steps>
+  <Step title="Place your image">
+    Copy your screenshot or thumbnail to `public/images/projects/`. Prefer `.avif` for the smallest file size, but `.webp`, `.jpg`, and `.png` all work.
+  </Step>
+  <Step title="Import it at the top of the file">
+    ```typescript
+    import myProjectImage from "@/public/images/projects/my-project.avif";
+    ```
+  </Step>
+  <Step title="Reference it in the project object">
+    ```typescript
+    {
+      title: "My Project",
+      image: myProjectImage,
+      // ...
+    }
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  Do not pass a plain string path to `image`. The field type is `StaticImageData`, which requires a Next.js static import so that the image is optimized at build time.
+</Warning>
+
+---
+
+## skills.ts
+
+Skills are displayed in the **Habilidades** section as a six-card grid. Each card has an icon, a title, a Japanese subtitle, and a list of technologies.
+
+### Skill interface
+
+```typescript
+// src/types/index.ts
+import type { LucideIcon } from "lucide-react";
+
+export interface Skill {
+  icon: LucideIcon;  // A Lucide React icon component (not JSX)
+  title: string;     // Category title
+  japanese: string;  // Japanese label in serif font
+  techs: string[];   // List of technologies in this category
+}
+```
+
+### Field reference
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `icon` | Yes | A `LucideIcon` — pass the component reference, not `<Icon />` |
+| `title` | Yes | The English category name |
+| `japanese` | Yes | Katakana or kanji label |
+| `techs` | Yes | Array of technology/tool names |
+
+### Example entry
+
+```typescript
+// src/data/skills.ts
+import {
+  CodeXml,
+  Database,
+  GitBranch,
+  Palette,
+  Server,
+  Wrench,
+} from "lucide-react";
+import type { Skill } from "@/types";
+
+export const skills: Skill[] = [
+  {
+    icon: CodeXml,
+    title: "Frontend",
+    japanese: "フロントエンド",
+    techs: ["React", "TypeScript", "Next.js", "Astro", "Tailwind CSS"],
+  },
+  {
+    icon: Server,
+    title: "Backend",
+    japanese: "バックエンド",
+    techs: ["Node.js", "Express", "PHP", "Laravel", "REST APIs"],
+  },
+  {
+    icon: Database,
+    title: "Database",
+    japanese: "データベース",
+    techs: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Prisma"],
+  },
+  {
+    icon: Palette,
+    title: "Design",
+    japanese: "デザイン",
+    techs: ["Figma", "CSS", "Responsive Design", "UI Components"],
+  },
+  {
+    icon: GitBranch,
+    title: "DevOps",
+    japanese: "デブオプス",
+    techs: ["Git", "GitHub Actions", "Docker", "CI/CD"],
+  },
+  {
+    icon: Wrench,
+    title: "Tools",
+    japanese: "ツール",
+    techs: ["VS Code", "Postman", "Biome", "pnpm", "Vite"],
+  },
+];
+```
+
+### Available Lucide icons
+
+The following icons are already used in the file and are a good starting point. Any icon from the [lucide-react](https://lucide.dev/icons/) package can be used.
+
+| Import name | Visual |
+|-------------|--------|
+| `CodeXml` | Code brackets / frontend |
+| `Server` | Server rack / backend |
+| `Database` | Cylinder / databases |
+| `Palette` | Artist palette / design |
+| `GitBranch` | Git branch / version control |
+| `Wrench` | Wrench / tooling |
+
+<Tip>
+  Pass the icon as a component reference — `icon: CodeXml` — not as JSX (`icon: <CodeXml />`). The component renders it with `const Icon = skill.icon; <Icon className="..." />`.
+</Tip>
+
+---
+
+## socials.ts
+
+Social links appear in the contact section and hero area. Each entry links out to a social profile with a custom image icon.
+
+### SocialLink interface
+
+```typescript
+// src/types/index.ts
+import type { StaticImageData } from "next/image";
+
+export interface SocialLink {
+  image: StaticImageData;  // Icon image (imported as a static asset)
+  label: string;           // Accessible label and display text
+  href: string;            // Full URL to the profile
+}
+```
+
+### Example
+
+```typescript
+// src/data/socials.ts
+import githubImage from "@/public/images/socials/github-icon.avif";
+import instagramImage from "@/public/images/socials/instagram-icon.avif";
+import linkedinImage from "@/public/images/socials/linkedin-icon.avif";
+import type { SocialLink } from "@/types";
+
+export const socialLinks: SocialLink[] = [
+  {
+    image: githubImage,
+    label: "GitHub",
+    href: "https://github.com/rogerciv",
+  },
+  {
+    image: linkedinImage,
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/rogerciv",
+  },
+  {
+    image: instagramImage,
+    label: "Instagram",
+    href: "https://instagram.com/tuusuario",
+  },
+];
+```
+
+### Adding a new social network
+
+<Steps>
+  <Step title="Add an icon image">
+    Place a square icon (e.g. `.avif`) in `public/images/socials/`.
+  </Step>
+  <Step title="Import the image">
+    ```typescript
+    import twitterImage from "@/public/images/socials/twitter-icon.avif";
+    ```
+  </Step>
+  <Step title="Add an entry to the array">
+    ```typescript
+    {
+      image: twitterImage,
+      label: "Twitter",
+      href: "https://twitter.com/yourhandle",
+    }
+    ```
+  </Step>
+</Steps>
+
+<CardGroup cols={2}>
+  <Card title="Theming" href="/customization/theming">
+    Customize colors, fonts, and dark mode
+  </Card>
+  <Card title="Japanese Patterns" href="/customization/japanese-patterns">
+    Apply traditional Japanese background patterns
+  </Card>
+</CardGroup>

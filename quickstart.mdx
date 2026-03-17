@@ -1,80 +1,191 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Get your Japanese-aesthetic portfolio up and running in under 10 minutes."
 ---
 
-## Get started in three steps
+## Prerequisites
 
-Get your documentation site running locally and make your first customization.
+Before you start, make sure you have:
 
-### Step 1: Set up your local environment
+| Requirement | Version | Notes |
+|-------------|---------|-------|
+| Node.js | 18+ | LTS recommended |
+| pnpm | 8+ | `npm install -g pnpm` |
+| Git | Any | For cloning the repo |
+| Groq API key | — | Free at [console.groq.com](https://console.groq.com) |
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+<Note>
+The portfolio works without a Groq API key, but the AI chatbot will fail to respond. You can add the key later.
+</Note>
 
-### Step 2: Deploy your changes
+## Setup
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/RogerCiv/japanese-portfolio.git
+    cd japanese-portfolio
+    ```
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Install dependencies">
+    ```bash
+    pnpm install
+    ```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Warning>
+      Use `pnpm` — not `npm` or `yarn`. The project uses a `pnpm-lock.yaml` lockfile and pnpm workspace overrides for React 19 types.
+    </Warning>
+  </Step>
 
-### Step 3: Go live
+  <Step title="Get a Groq API key">
+    The AI chatbot uses [Groq](https://console.groq.com) to run Llama 3.1. Groq offers a free tier with generous limits.
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    1. Go to [console.groq.com](https://console.groq.com)
+    2. Create an account or sign in
+    3. Navigate to **API Keys** in the sidebar
+    4. Click **Create API Key** and copy it
+
+    <Tip>
+      The free tier is more than sufficient for a personal portfolio chatbot.
+    </Tip>
+  </Step>
+
+  <Step title="Create .env.local">
+    Create a `.env.local` file in the project root:
+
+    ```env .env.local
+    # Required for the AI chatbot
+    GROQ_API_KEY=gsk_your_actual_key_here
+    ```
+
+    <Warning>
+      Never commit `.env.local` to Git. It is already listed in `.gitignore`.
+    </Warning>
+  </Step>
+
+  <Step title="Start the development server">
+    ```bash
+    pnpm dev
+    ```
+
+    Open [http://localhost:3000](http://localhost:3000) — you should see your portfolio with the Japanese aesthetic.
+
+    The AI chatbot floating button appears in the bottom-right corner. Click it and ask a question to verify the Groq integration is working.
+  </Step>
+</Steps>
+
+## Available scripts
+
+<CodeGroup>
+```bash Development
+pnpm dev
+```
+
+```bash Production build
+pnpm build
+pnpm start
+```
+
+```bash Lint and format
+pnpm lint      # Check with Biome
+pnpm format    # Auto-fix with Biome
+```
+</CodeGroup>
+
+## First customization
+
+Once your portfolio is running locally, replace the placeholder content with your own:
+
+<Steps>
+  <Step title="Update your experience and education">
+    Edit `data/experience.ts` — update the `experiences[]` and `educations[]` arrays with your own background.
+
+    ```typescript data/experience.ts
+    export const experiences: TimelineItem[] = [
+      {
+        title: "Your Job Title",
+        sub_title: "Company Name",
+        years: "2023 - Present",
+        details: "What you did there...",
+        japanese: "エンジニア",  // optional Japanese label
+      },
+    ];
+    ```
+  </Step>
+
+  <Step title="Add your projects">
+    Edit `data/projects.ts` — replace the entries with your own projects.
+
+    ```typescript data/projects.ts
+    export const projects: Project[] = [
+      {
+        title: "My Project",
+        japanese: "プロジェクト",
+        description: "A short description of what this project does.",
+        image: myProjectImage,  // Next.js static import
+        tags: ["Next.js", "TypeScript"],
+        github: "https://github.com/yourname/project",
+        demo: "https://project.vercel.app",
+      },
+    ];
+    ```
+  </Step>
+
+  <Step title="Update your skills">
+    Edit `data/skills.ts` — customize the skill categories and technologies.
+
+    ```typescript data/skills.ts
+    import { CodeXml } from "lucide-react";
+
+    export const skills: Skill[] = [
+      {
+        icon: CodeXml,
+        title: "Frontend",
+        japanese: "フロントエンド",
+        techs: ["React", "TypeScript", "Next.js"],
+      },
+    ];
+    ```
+  </Step>
+
+  <Step title="Update your social links">
+    Edit `data/socials.ts` with your GitHub, LinkedIn, and other profiles.
+  </Step>
+
+  <Step title="Update the AI chatbot context">
+    Edit `data/portfolio-context.ts` — this file generates the system prompt for the AI assistant. It automatically reads your updated data files, so you mainly need to update the static intro text to reflect your name and background.
+  </Step>
+</Steps>
+
+## Project structure reference
+
+```
+japanese-portfolio/
+├── app/
+│   ├── layout.tsx           # Root layout, fonts, ThemeProvider
+│   ├── page.tsx             # Home page (Hero + Works + Skills + Experience)
+│   ├── globals.css          # CSS variables, Japanese pattern classes
+│   └── api/chat/route.ts    # AI chatbot API endpoint
+├── components/              # React components (one per section)
+├── data/                    # TypeScript data files — edit these!
+├── public/images/           # Static images (profile, projects, patterns)
+└── types/index.ts           # TypeScript interfaces
+```
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Project Structure" icon="folder-tree" href="/structure/overview">
+    Learn how the codebase is organized.
+  </Card>
+  <Card title="Customization" icon="palette" href="/customization/personal-info">
+    Deep-dive into customizing content and theming.
+  </Card>
+  <Card title="AI Chatbot" icon="robot" href="/ai-chatbot/overview">
+    Configure the Groq-powered assistant.
+  </Card>
+  <Card title="Deploy to Vercel" icon="cloud" href="/deployment/vercel">
+    Go live in a few clicks.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
